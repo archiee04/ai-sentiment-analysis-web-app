@@ -1,0 +1,21 @@
+# Web framework + ASGI server
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+
+# Validation + configuration
+pydantic==2.14.4
+pydantic-settings==2.16.4
+email-validator==2.4.0
+
+# Database: SQLAlchemy 2.0 async ORM; SQLite locally, PostgreSQL in production
+SQLAlchemy[asyncio]==2.1.10
+aiosqlite==0.22.1
+asyncpg==0.32.0
+
+# Gemini LLM SDK
+google-genai==3.9.0
+
+# Testing
+pytest==9.2.0
+pytest-asyncio==1.5.0
+httpx==0.29.0
