@@ -168,12 +168,20 @@ cd backend
 
 ## Deployment
 
-**Backend (Render):** new Web Service from the repo, root directory `backend`.
-- Build command: `pip install -r requirements.txt`
-- Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-- Environment: `DATABASE_URL` (hosted PostgreSQL, e.g. Neon or Render Postgres; SQLite on Render's free tier is wiped on each deploy), `GEMINI_API_KEY`, `CORS_ORIGINS=https://<your-app>.vercel.app`
+**Backend + database (Render Blueprint).** [`render.yaml`](render.yaml) defines the FastAPI web service and a free PostgreSQL database (SQLite is not used in production because Render's disk is wiped on each deploy).
+1. Render → New → Blueprint → select this repository.
+2. Enter `GEMINI_API_KEY` when asked (the only secret; never committed).
+3. Render builds `backend/` (`pip install -r requirements.txt`), starts `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, wires `DATABASE_URL` to the database and checks `/api/health`.
 
-**Frontend (Vercel):** import the repo, root directory `frontend`, framework Vite, environment `VITE_API_BASE_URL=https://<your-api>.onrender.com`.
+**Frontend (GitHub Pages).** The React build is static, so it is served from the `gh-pages` branch:
+```powershell
+cd frontend
+$env:VITE_API_BASE_URL = "https://<your-service>.onrender.com"
+npm run build    # vite base is './', so it works under /<repo-name>/
+```
+Then publish `frontend/dist` to the `gh-pages` branch (Settings → Pages → Deploy from branch `gh-pages`). Vercel also works: root directory `frontend`, env `VITE_API_BASE_URL`.
+
+CORS: the backend's `CORS_ORIGINS` must include the frontend origin (`https://archiee04.github.io`). Note: Render's free tier sleeps after ~15 minutes idle, so the first request after a pause takes up to a minute.
 
 ## Security notes and limitations
 
