@@ -1,5 +1,9 @@
 # AI-Powered Sentiment Analysis Web App
 
+**Live app:** https://archiee04.github.io/ai-sentiment-analysis-web-app/
+**Live API docs:** https://ai-sentiment-api-iu6g.onrender.com/docs
+*(Render free tier: the API sleeps when idle, so the first request after a pause can take ~50 seconds.)*
+
 Full-stack app to collect customer feedback, store it in a SQL database, and analyse sentiment with Google Gemini (sentiment, confidence, emotion, explanation, key phrases, recommendation), plus a dashboard of results.
 
 ## Screenshots
